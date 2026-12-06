@@ -1,35 +1,20 @@
 import { PrismaClient } from '@prisma/client';
 
-// Neon serverless adapter — hanya dipakai saat di Vercel/production
-// Di lokal tetap pakai koneksi langsung (tidak perlu adapter)
-let prismaInstance: PrismaClient;
+// Prisma dengan koneksi langsung ke Neon PostgreSQL.
+// Di services mode Vercel, backend adalah long-running Express — tidak perlu
+// Neon serverless adapter (yang hanya dibutuhkan untuk edge/serverless functions).
+// Cukup pakai DATABASE_URL standard dengan sslmode=require.
 
-if (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1') {
-  const { neon } = require('@neondatabase/serverless');
-  const { PrismaNeon } = require('@prisma/adapter-neon');
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
 
-  const sql = neon(process.env.DATABASE_URL!);
-  const adapter = new PrismaNeon(sql);
+export const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
+  });
 
-  prismaInstance = new PrismaClient({
-    adapter,
-    log: ['error'],
-  } as any);
-} else {
-  // Development lokal — koneksi langsung (MySQL XAMPP atau Postgres lokal)
-  const globalForPrisma = globalThis as unknown as {
-    prisma: PrismaClient | undefined;
-  };
-
-  prismaInstance =
-    globalForPrisma.prisma ??
-    new PrismaClient({
-      log: ['query', 'error', 'warn'],
-    });
-
-  if (process.env.NODE_ENV !== 'production') {
-    globalForPrisma.prisma = prismaInstance;
-  }
+if (process.env.NODE_ENV !== 'production') {
+  globalForPrisma.prisma = prisma;
 }
-
-export const prisma = prismaInstance;
