@@ -21,12 +21,15 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+// Di Vercel services mode, frontend dan backend satu domain — tidak ada CORS issue.
+// Di lokal, Vite proxy yang handle CORS, jadi origin localhost diizinkan.
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map(s => s.trim());
 app.use(cors({
   origin: (origin, cb) => {
-    // Allow requests with no origin (curl, Postman, same-origin serverless)
-    if (!origin) return cb(null, true);
-    if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) return cb(null, true);
+    if (!origin) return cb(null, true); // curl, Postman, same-origin
+    if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) return cb(null, true);
+    // Di production Vercel, internal routing tidak kirim Origin header
+    if (process.env.NODE_ENV === 'production') return cb(null, true);
     cb(new Error('CORS: origin tidak diizinkan'));
   },
   credentials: true,
@@ -62,8 +65,8 @@ app.use('/api/admin/basis-aturan', adminBasisAturanRouter);
 app.use('/api/admin/riwayat', adminRiwayatRouter);
 app.use('/api/admin/laporan', adminLaporanRouter);
 
-// Hanya listen jika dijalankan langsung (bukan sebagai serverless function)
-if (process.env.VERCEL !== '1') {
+// Hanya listen jika dijalankan langsung (lokal dev), bukan di Vercel services
+if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => {
     console.log(`Server berjalan di http://localhost:${PORT}`);
   });
