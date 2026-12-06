@@ -5,8 +5,8 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "postinstall": "prisma generate",
+    "build": "prisma generate && tsc",
+    "postinstall": "echo skipped",
     "start": "node dist/index.js",
     "test": "vitest --run",
     "test:watch": "vitest",
