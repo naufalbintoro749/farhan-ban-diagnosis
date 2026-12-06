@@ -2,11 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { SplashScreen } from './SplashScreen';
 
-// Deteksi apakah berjalan di dalam Capacitor (APK) atau browser biasa
 function isCapacitor(): boolean {
   return (
     typeof (window as any).Capacitor !== 'undefined' ||
-    (window.location.protocol === 'capacitor:') ||
+    window.location.protocol === 'capacitor:' ||
     navigator.userAgent.includes('CapacitorBridge')
   );
 }
@@ -28,21 +27,14 @@ interface Props {
 export const AppGuard: React.FC<Props> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [splashDone, setSplashDone] = useState(false);
-  const [checked, setChecked] = useState(false);
-
   const inAPK = isCapacitor();
 
+  const [splashDone, setSplashDone] = useState(!inAPK); // web: langsung done
+  const [checked, setChecked] = useState(!inAPK);       // web: langsung checked
+
   useEffect(() => {
-    if (!splashDone) return;
+    if (!inAPK || !splashDone) return;
 
-    // Hanya berlaku di APK
-    if (!inAPK) {
-      setChecked(true);
-      return;
-    }
-
-    // Di APK: cek token admin
     const token = localStorage.getItem('admin_token');
     const isAdmin = isTokenValid(token);
     const isLoginPage = location.pathname === '/admin/login';
@@ -54,7 +46,7 @@ export const AppGuard: React.FC<Props> = ({ children }) => {
     setChecked(true);
   }, [splashDone, inAPK, navigate, location.pathname]);
 
-  // Tampilkan splash screen di APK
+  // APK: tampil splash dulu
   if (inAPK && !splashDone) {
     return <SplashScreen onFinish={() => setSplashDone(true)} />;
   }
