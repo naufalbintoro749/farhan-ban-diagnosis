@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-  workflow_dispatch:  # bisa trigger manual dari GitHub
+  workflow_dispatch:
 
 jobs:
   build-apk:
@@ -19,23 +19,28 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Setup Java JDK 21
+      - name: Setup Java JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
+
+      - name: Install root dependencies
+        run: npm install --ignore-scripts
 
       - name: Install frontend dependencies
         working-directory: frontend
-        run: npm install
+        run: npm install --ignore-scripts
 
       - name: Build frontend (Vite)
         working-directory: frontend
         run: npm run build
 
-      - name: Copy web assets to Android
+      - name: Sync Capacitor web assets
         working-directory: frontend
-        run: npx cap copy android
+        run: |
+          npx cap sync android --no-deps 2>&1 || \
+          (cp -r dist android/app/src/main/assets/public 2>/dev/null && echo "Fallback copy done")
 
       - name: Make gradlew executable
         working-directory: frontend/android
@@ -43,21 +48,24 @@ jobs:
 
       - name: Build debug APK
         working-directory: frontend/android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: Rename APK
         run: |
           mkdir -p artifacts
-          cp frontend/android/app/build/outputs/apk/debug/app-debug.apk artifacts/FarhanMotor-debug.apk
+          cp frontend/android/app/build/outputs/apk/debug/app-debug.apk \
+             artifacts/FarhanMotor-debug.apk
 
-      - name: Upload APK sebagai artifact
+      - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
         with:
           name: FarhanMotor-APK
           path: artifacts/FarhanMotor-debug.apk
           retention-days: 30
 
-      - name: Create Release
+      - name: Create GitHub Release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
@@ -65,16 +73,16 @@ jobs:
           name: "Farhan Motor APK - Build #${{ github.run_number }}"
           body: |
             ## 📱 Farhan Motor - Diagnosis MIL
-            
-            APK build otomatis dari commit: ${{ github.sha }}
-            
-            ### Cara Install:
-            1. Download file `FarhanMotor-debug.apk` di bawah
-            2. Buka di HP Android
-            3. Izinkan install dari sumber tidak dikenal (Settings → Security → Unknown Sources)
-            4. Install dan buka aplikasi
-            
-            > ⚠️ Ini adalah debug APK. Butuh koneksi internet untuk menggunakan fitur diagnosis.
+
+            Build otomatis dari commit `${{ github.sha }}`
+
+            ### Cara Install di Android:
+            1. Download **FarhanMotor-debug.apk** di bawah
+            2. Buka file di HP Android
+            3. Kalau muncul peringatan, izinkan **Install dari sumber tidak dikenal**
+            4. Tap Install → selesai
+
+            > Butuh koneksi internet untuk diagnosis.
           files: artifacts/FarhanMotor-debug.apk
           draft: false
           prerelease: false
