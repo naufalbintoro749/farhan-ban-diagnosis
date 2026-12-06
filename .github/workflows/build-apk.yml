@@ -49,6 +49,7 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
