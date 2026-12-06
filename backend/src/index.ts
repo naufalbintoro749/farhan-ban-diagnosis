@@ -21,8 +21,14 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map(s => s.trim());
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  origin: (origin, cb) => {
+    // Allow requests with no origin (curl, Postman, same-origin serverless)
+    if (!origin) return cb(null, true);
+    if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) return cb(null, true);
+    cb(new Error('CORS: origin tidak diizinkan'));
+  },
   credentials: true,
 }));
 app.use(express.json());
@@ -56,8 +62,11 @@ app.use('/api/admin/basis-aturan', adminBasisAturanRouter);
 app.use('/api/admin/riwayat', adminRiwayatRouter);
 app.use('/api/admin/laporan', adminLaporanRouter);
 
-app.listen(PORT, () => {
-  console.log(`Server berjalan di http://localhost:${PORT}`);
-});
+// Hanya listen jika dijalankan langsung (bukan sebagai serverless function)
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`Server berjalan di http://localhost:${PORT}`);
+  });
+}
 
 export default app;

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
+    "postinstall": "prisma generate",
     "start": "node dist/index.js",
     "test": "vitest --run",
     "test:watch": "vitest",
@@ -15,13 +16,20 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@neondatabase/serverless": "^0.10.4",
+    "@prisma/adapter-libsql": "^7.10.1",
+    "@prisma/adapter-neon": "^5.22.0",
     "@prisma/client": "^5.7.1",
+    "@types/ws": "^8.18.2",
     "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
     "jsonwebtoken": "^9.0.2",
     "pdfkit": "^0.14.0",
+    "prisma": "^5.7.1",
+    "ws": "^8.23.1",
     "zod": "^3.22.4"
   },
   "devDependencies": {
@@ -32,7 +40,6 @@
     "@types/node": "^20.10.5",
     "@types/pdfkit": "^0.13.3",
     "fast-check": "^3.14.0",
-    "prisma": "^5.7.1",
     "tsx": "^4.6.2",
     "typescript": "^5.3.3",
     "vitest": "^1.0.4"

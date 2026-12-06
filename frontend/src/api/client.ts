@@ -1,5 +1,5 @@
-// Base URL — empty because Vite proxy handles /api -> http://localhost:3001
-const BASE = '';
+// Base URL — empty for dev (Vite proxy), set VITE_API_URL in Vercel env vars for prod
+const BASE = import.meta.env.VITE_API_URL ?? '';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
