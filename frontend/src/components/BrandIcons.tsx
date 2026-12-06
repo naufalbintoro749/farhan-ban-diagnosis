@@ -1,43 +1,18 @@
 import React, { useState } from 'react';
 
-export const FarhanMotorLogo: React.FC<{ size?: number; className?: string }> = ({ size = 48 }) => (
-  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-    {/* Outer circle with gradient and soft glow */}
-    <circle cx="32" cy="32" r="30" stroke="white" strokeWidth="2.5" opacity="0.95" fill="rgba(255, 255, 255, 0.12)" />
-    {/* Motorcycle icon silhouette */}
-    <path
-      d="M18 42C20.7614 42 23 39.7614 23 37C23 34.2386 20.7614 32 18 32C15.2386 32 13 34.2386 13 37C13 39.7614 15.2386 42 18 42Z"
-      stroke="white"
-      strokeWidth="2.5"
-    />
-    <path
-      d="M46 42C48.7614 42 51 39.7614 51 37C51 34.2386 48.7614 32 46 32C43.2386 32 41 34.2386 41 37C41 39.7614 43.2386 42 46 42Z"
-      stroke="white"
-      strokeWidth="2.5"
-    />
-    <path
-      d="M18 37L27 27H37L42 32M46 37L39 27L36 21H29"
-      stroke="white"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    {/* Handlebar & headlight */}
-    <path d="M33 19L38 21L42 19" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    {/* FM monogram crest */}
-    <text
-      x="32"
-      y="50"
-      textAnchor="middle"
-      fill="white"
-      fontSize="9.5"
-      fontFamily="'Plus Jakarta Sans', sans-serif"
-      fontWeight="800"
-      letterSpacing="1"
-    >
-      FM
-    </text>
-  </svg>
+export const FarhanMotorLogo: React.FC<{ size?: number; className?: string }> = ({ size = 48, className }) => (
+  <img
+    src="/icons/icon-512x512.png"
+    alt="Farhan Motor"
+    className={className}
+    style={{
+      width: size,
+      height: size,
+      borderRadius: `${size * 0.2}px`,
+      objectFit: 'cover',
+      display: 'block',
+    }}
+  />
 );
 
 export const HondaLogo: React.FC<{
