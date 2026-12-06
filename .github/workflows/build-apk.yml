@@ -25,9 +25,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install root dependencies
-        run: npm install --ignore-scripts
-
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm install --ignore-scripts
@@ -36,11 +33,12 @@ jobs:
         working-directory: frontend
         run: npm run build
 
-      - name: Sync Capacitor web assets
-        working-directory: frontend
+      - name: Copy dist to Android assets
         run: |
-          npx cap sync android --no-deps 2>&1 || \
-          (cp -r dist android/app/src/main/assets/public 2>/dev/null && echo "Fallback copy done")
+          mkdir -p frontend/android/app/src/main/assets/public
+          cp -r frontend/dist/* frontend/android/app/src/main/assets/public/
+          echo "✓ Web assets copied"
+          ls frontend/android/app/src/main/assets/public/
 
       - name: Make gradlew executable
         working-directory: frontend/android
@@ -48,21 +46,15 @@ jobs:
 
       - name: Build debug APK
         working-directory: frontend/android
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: ./gradlew assembleDebug --no-daemon
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
-
-      - name: Rename APK
-        run: |
-          mkdir -p artifacts
-          cp frontend/android/app/build/outputs/apk/debug/app-debug.apk \
-             artifacts/FarhanMotor-debug.apk
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
         with:
           name: FarhanMotor-APK
-          path: artifacts/FarhanMotor-debug.apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
       - name: Create GitHub Release
@@ -77,13 +69,13 @@ jobs:
             Build otomatis dari commit `${{ github.sha }}`
 
             ### Cara Install di Android:
-            1. Download **FarhanMotor-debug.apk** di bawah
+            1. Download **app-debug.apk** di bawah
             2. Buka file di HP Android
             3. Kalau muncul peringatan, izinkan **Install dari sumber tidak dikenal**
             4. Tap Install → selesai
 
             > Butuh koneksi internet untuk diagnosis.
-          files: artifacts/FarhanMotor-debug.apk
+          files: frontend/android/app/build/outputs/apk/debug/app-debug.apk
           draft: false
           prerelease: false
         env:
