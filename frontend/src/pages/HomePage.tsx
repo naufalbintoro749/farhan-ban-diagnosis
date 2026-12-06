@@ -23,7 +23,7 @@ export default function HomePage() {
         <div style={s.blob2} />
         <div style={s.blobCenter} />
 
-        <div style={s.heroGrid}>
+        <div className="rsp-hero-grid" style={s.heroGrid}>
           {/* LEFT */}
           <div style={s.leftCol}>
             <div style={s.pill}>
@@ -31,7 +31,7 @@ export default function HomePage() {
               <span style={s.pillText}>Sistem Pakar Forward Chaining · Farhan Motor</span>
             </div>
 
-            <h1 style={s.title}>
+            <h1 className="rsp-title" style={s.title}>
               Diagnosis Motor<br />
               <span style={s.titleBlue}>Lebih Cepat,</span><br />
               Lebih Akurat.
@@ -44,12 +44,12 @@ export default function HomePage() {
             </p>
 
             {/* CTA */}
-            <div style={s.ctaRow}>
-              <button style={s.btnPrimary} onClick={() => navigate('/diagnosis')}>
+            <div className="rsp-cta-row" style={s.ctaRow}>
+              <button className="rsp-btn-full" style={s.btnPrimary} onClick={() => navigate('/diagnosis')}>
                 <span>Mulai Diagnosa</span>
                 <span style={s.btnArrow}>→</span>
               </button>
-              <button style={s.btnGhost} onClick={() => navigate('/panduan')}>
+              <button className="rsp-btn-full" style={s.btnGhost} onClick={() => navigate('/panduan')}>
                 <span style={{ fontSize: '1rem' }}>📖</span>
                 <span>Panduan</span>
               </button>
@@ -67,7 +67,7 @@ export default function HomePage() {
             </div>
 
             {/* 3 Feature Cards */}
-            <div style={s.featureGrid}>
+            <div className="rsp-feature-grid" style={s.featureGrid}>
               {[
                 { id: 1, icon: '⚡', title: 'Cepat & Akurat', sub: 'Analisis kode MIL real-time', bg: '#EFF6FF', to: '/diagnosis' },
                 { id: 2, icon: '🛡️', title: 'Honda & Yamaha', sub: '2 merek motor populer', bg: '#FEF2F2', to: '/diagnosis' },
@@ -97,7 +97,7 @@ export default function HomePage() {
           </div>
 
           {/* RIGHT — Bike showcase */}
-          <div style={s.rightCol}>
+          <div className="rsp-hero-right" style={s.rightCol}>
             <div style={s.bikeAura} />
 
             {/* Floating diag card */}
@@ -139,7 +139,7 @@ export default function HomePage() {
       </section>
 
       {/* ── STATS STRIP ─────────────────────────────────────────── */}
-      <section style={s.statsStrip}>
+      <section className="rsp-stats" style={s.statsStrip}>
         {[
         { icon: '🏍️', value: '2', label: 'Merek Motor', color: '#2563EB' },
           { icon: '💡', value: '50+', label: 'Kode MIL', color: '#D97706' },
@@ -156,7 +156,7 @@ export default function HomePage() {
                 <div style={s.statLbl}>{s2.label}</div>
               </div>
             </div>
-            {i < arr.length - 1 && <div style={s.statSep} />}
+            {i < arr.length - 1 && <div className="rsp-stat-sep" style={s.statSep} />}
           </div>
         ))}
       </section>
@@ -170,7 +170,7 @@ export default function HomePage() {
           <p style={s.sectionSub}>3 langkah mudah untuk diagnosis kerusakan motor Anda</p>
         </div>
 
-        <div style={s.stepsWrap}>
+        <div className="rsp-steps" style={s.stepsWrap}>
           {[
             {
               n: 1, icon: '🏍️', title: 'Pilih Merek',
@@ -213,7 +213,7 @@ export default function HomePage() {
 
               {/* Connector arrow */}
               {i < 2 && (
-                <div style={s.connector}>
+                <div className="rsp-connector" style={s.connector}>
                   <svg width="44" height="20" viewBox="0 0 44 20" fill="none">
                     <path d="M2 10H36" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="4 3" strokeLinecap="round"/>
                     <path d="M32 5L40 10L32 15" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -274,8 +274,6 @@ const s = {
   heroGrid: {
     position: 'relative' as const,
     zIndex: 1,
-    display: 'grid',
-    gridTemplateColumns: 'minmax(430px, 1.2fr) 1fr',
     alignItems: 'center',
     gap: '2rem',
   },
@@ -425,8 +423,6 @@ const s = {
   },
   /* Feature cards */
   featureGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
     gap: '0.75rem',
     maxWidth: '560px',
   },
@@ -573,10 +569,6 @@ const s = {
 
   /* STATS STRIP */
   statsStrip: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '0',
     margin: '0 0 0.5rem',
     padding: '1.6rem 2rem',
     background: '#fff',
@@ -656,7 +648,6 @@ const s = {
     margin: 0,
   },
   stepsWrap: {
-    display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
   },

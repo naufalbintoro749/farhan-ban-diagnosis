@@ -82,14 +82,11 @@ export const HasilDiagnosisPage: React.FC = () => {
       <div>
         {/* Navigation & Actions Top Bar */}
         <div
-          className="no-print"
+          className="no-print rsp-cta-row"
           style={{
-            display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             marginBottom: '1.5rem',
-            flexWrap: 'wrap',
-            gap: '1rem',
           }}
         >
           <button
@@ -112,7 +109,7 @@ export const HasilDiagnosisPage: React.FC = () => {
             ← Diagnosis Baru
           </button>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div className="rsp-cta-row" style={{ display: 'flex', gap: '0.75rem' }}>
             <button
               onClick={() => navigate('/')}
               style={{
@@ -131,6 +128,7 @@ export const HasilDiagnosisPage: React.FC = () => {
             <button
               data-testid="btn-cetak-hasil"
               onClick={handlePrint}
+              className="rsp-btn-full"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -344,6 +342,7 @@ export const HasilDiagnosisPage: React.FC = () => {
                 'Tidak ada aturan pada sistem yang cocok dengan kode MIL yang Anda masukkan untuk model sepeda motor ini. Disarankan untuk segera berkonsultasi langsung dengan mekanik/teknisi resmi Farhan Motor.'}
             </p>
             <div
+              className="rsp-cta-row"
               style={{
                 display: 'inline-flex',
                 gap: '1rem',
@@ -604,16 +603,15 @@ export const HasilDiagnosisPage: React.FC = () => {
 
             {/* Bottom Actions */}
             <div
-              className="no-print"
+              className="no-print rsp-cta-row"
               style={{
-                display: 'flex',
                 justifyContent: 'center',
-                gap: '1rem',
                 marginTop: '1rem',
               }}
             >
               <button
                 onClick={() => navigate('/diagnosis')}
+                className="rsp-btn-full"
                 style={{
                   padding: '0.85rem 2rem',
                   backgroundColor: 'var(--primary)',

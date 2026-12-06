@@ -114,8 +114,8 @@ export const DiagnosisWizard: React.FC = () => {
       <div>
         {/* Header Section */}
         <div
+          className="rsp-cta-row"
           style={{
-            display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             marginBottom: '1.5rem',
@@ -218,14 +218,7 @@ export const DiagnosisWizard: React.FC = () => {
           </div>
 
           {/* Stepper Indicator (3 Langkah) */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              borderBottom: '1px solid var(--slate-200)',
-              backgroundColor: 'var(--slate-50)',
-            }}
-          >
+          <div className="rsp-wizard-stepper">
             {/* Step 1: Data Pengguna */}
             <div
               style={{
@@ -323,7 +316,7 @@ export const DiagnosisWizard: React.FC = () => {
           </div>
 
           {/* Form Body */}
-          <div style={{ padding: '2rem' }}>
+          <div className="rsp-card" style={{ padding: '2rem' }}>
             {isLoading ? (
               <ForwardChainingLoader
                 kodeMIL={kodeList}

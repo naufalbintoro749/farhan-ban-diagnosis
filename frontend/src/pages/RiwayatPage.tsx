@@ -47,13 +47,14 @@ export default function RiwayatPage() {
   return (
     <div style={styles.container}>
       {/* Header */}
-      <div style={styles.headerRow}>
+      <div className="rsp-filter-row" style={styles.headerRow}>
         <div>
-          <h1 style={styles.title}>Riwayat Diagnosis</h1>
+          <h1 className="rsp-title" style={styles.title}>Riwayat Diagnosis</h1>
           <p style={styles.subtitle}>Daftar riwayat konsultasi dan diagnosis kerusakan motor yang telah dilakukan.</p>
         </div>
         <button
           type="button"
+          className="rsp-btn-full"
           style={styles.btnPrimary}
           onClick={() => navigate('/diagnosis')}
         >

@@ -183,27 +183,199 @@ a:hover {
   }
 }
 
-/* Responsive Styles for Modern Dashboard */
-@media (max-width: 960px) {
-  .app-container {
-    flex-direction: column !important;
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE UTILITY CLASSES — dipakai di semua halaman
+   ═══════════════════════════════════════════════════════ */
+
+/* Grid responsive */
+.rsp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.rsp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.rsp-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.rsp-grid-2-eq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Hero grid */
+.rsp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Steps row */
+.rsp-steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+/* CTA row */
+.rsp-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Feature cards */
+.rsp-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Stats strip */
+.rsp-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Filter row */
+.rsp-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Table wrapper */
+.rsp-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── TABLET (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  .rsp-hero-grid {
+    grid-template-columns: 1fr !important;
   }
-  .app-container aside {
-    width: 100% !important;
-    min-width: 100% !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    padding: 0.75rem 1rem !important;
-    flex-wrap: wrap !important;
-  }
-  .app-container aside nav {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    padding: 0 !important;
-  }
-  .app-container aside .sidebarWaveBg,
-  .app-container aside div:last-child {
+  .rsp-hero-right {
     display: none !important;
   }
+  .rsp-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── MOBILE (≤ 767px) ── */
+@media (max-width: 767px) {
+  /* Grids → single column */
+  .rsp-grid-2,
+  .rsp-grid-3,
+  .rsp-grid-4,
+  .rsp-grid-2-eq,
+  .rsp-hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Hide hero right column (bike image) */
+  .rsp-hero-right { display: none !important; }
+
+  /* Steps → vertical */
+  .rsp-steps {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1rem !important;
+  }
+  .rsp-connector { display: none !important; }
+
+  /* Feature grid → 1 col */
+  .rsp-feature-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Stats → 2x2 */
+  .rsp-stats {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .rsp-stat-sep { display: none !important; }
+
+  /* CTA row → stack */
+  .rsp-cta-row {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .rsp-cta-row > * { width: 100% !important; }
+
+  /* Filter row → stack */
+  .rsp-filter-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* Typography */
+  .rsp-title { font-size: 1.5rem !important; }
+  .rsp-subtitle { font-size: 0.88rem !important; }
+
+  /* Tables */
+  .rsp-table-wrap table {
+    min-width: 480px;
+  }
+
+  /* Card padding */
+  .rsp-card { padding: 1rem !important; }
+
+  /* Full width buttons */
+  .rsp-btn-full { width: 100% !important; justify-content: center !important; }
+
+  /* Admin stat cards: 2 col */
+  .rsp-dash-stats {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ── SMALL MOBILE (≤ 400px) ── */
+@media (max-width: 400px) {
+  .rsp-title { font-size: 1.25rem !important; }
+  .rsp-stats { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* ── WIZARD STEPPER ── */
+.rsp-wizard-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--slate-200);
+  background-color: var(--slate-50);
+}
+
+@media (max-width: 767px) {
+  .rsp-wizard-stepper {
+    grid-template-columns: 1fr !important;
+  }
+  .rsp-wizard-stepper > div {
+    border-right: none !important;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  .rsp-wizard-stepper > div:last-child {
+    border-bottom: none;
+  }
+  .rsp-filter-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .rsp-filter-row > * { width: 100% !important; }
 }
 
