@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { FarhanMotorLogo } from './BrandIcons';
+import { Home, Search, Clock, BookOpen, Info, X, Menu, ArrowLeft } from 'lucide-react';
 
 // Breakpoints
 const MOBILE_MAX = 767;
@@ -38,10 +39,10 @@ export const MainLayout: React.FC = () => {
   const isRiwayat = location.pathname === '/riwayat';
 
   const navItems = [
-    { to: '/', label: 'Beranda', icon: '🏠', active: isHome },
-    { to: '/diagnosis', label: 'Diagnosa', icon: '🔍', active: isDiagnosis },
-    { to: '/riwayat', label: 'Riwayat', icon: '⏱', active: isRiwayat },
-    { to: '/panduan', label: 'Panduan', icon: '📖', active: isPanduan },
+    { to: '/', label: 'Beranda', icon: <Home size={20} />, active: isHome },
+    { to: '/diagnosis', label: 'Diagnosa', icon: <Search size={20} />, active: isDiagnosis },
+    { to: '/riwayat', label: 'Riwayat', icon: <Clock size={20} />, active: isRiwayat },
+    { to: '/panduan', label: 'Panduan', icon: <BookOpen size={20} />, active: isPanduan },
   ];
 
   const sidebarWidth = isDesktop ? '240px' : isTablet ? '200px' : '240px';
@@ -65,7 +66,7 @@ export const MainLayout: React.FC = () => {
               ...(isActive || item.active ? styles.navItemActive : {}),
             })}
           >
-            <span style={styles.navIcon}>{item.icon}</span>
+          <span style={styles.navIcon}>{item.icon}</span>
             <span style={styles.navLabel}>{item.label}</span>
           </NavLink>
         ))}
@@ -74,7 +75,7 @@ export const MainLayout: React.FC = () => {
           onClick={() => { setShowAboutModal(true); setSidebarOpen(false); }}
           style={{ ...styles.navItem, border: 'none', background: 'transparent', width: '100%', textAlign: 'left', cursor: 'pointer' }}
         >
-          <span style={styles.navIcon}>ℹ️</span>
+          <span style={styles.navIcon}><Info size={20} /></span>
           <span style={styles.navLabel}>Tentang</span>
         </button>
       </nav>
@@ -125,8 +126,9 @@ export const MainLayout: React.FC = () => {
             {/* Close button */}
             <button
               onClick={() => setSidebarOpen(false)}
-              style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.15)', border: 'none', borderRadius: '50%', width: '32px', height: '32px', color: '#fff', fontSize: '1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 61 }}
-            >✕</button>
+              style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.15)', border: 'none', borderRadius: '50%', width: '32px', height: '32px', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 61 }}
+            >
+              <X size={16} color="#fff" /></button>
             <SidebarContent />
           </aside>
         </>
@@ -146,12 +148,10 @@ export const MainLayout: React.FC = () => {
             {isMobile && (
               <button
                 onClick={() => setSidebarOpen(true)}
-                style={{ background: 'linear-gradient(135deg,#094799,#1E6DE8)', border: 'none', borderRadius: '10px', width: '40px', height: '40px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '5px', cursor: 'pointer', boxShadow: '0 2px 8px rgba(9,71,153,0.3)' }}
+                style={{ background: 'linear-gradient(135deg,#094799,#1E6DE8)', border: 'none', borderRadius: '10px', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(9,71,153,0.3)' }}
                 aria-label="Buka menu"
               >
-                <span style={{ width: '18px', height: '2px', background: '#fff', borderRadius: '2px' }} />
-                <span style={{ width: '18px', height: '2px', background: '#fff', borderRadius: '2px' }} />
-                <span style={{ width: '18px', height: '2px', background: '#fff', borderRadius: '2px' }} />
+                <Menu size={20} color="#fff" />
               </button>
             )}
 
@@ -164,9 +164,9 @@ export const MainLayout: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '9999px', padding: '0.4rem 1.1rem', fontSize: '0.87rem', fontWeight: 600, color: '#1E6DE8', cursor: 'pointer', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}
+                style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '9999px', padding: '0.4rem 1rem', fontSize: '0.87rem', fontWeight: 600, color: '#1E6DE8', cursor: 'pointer', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
               >
-                ← Kembali
+                <ArrowLeft size={15} /> Kembali
               </button>
             )}
           </div>
@@ -213,7 +213,7 @@ export const MainLayout: React.FC = () => {
                   transition: 'all 0.15s ease',
                 })}
               >
-                <span style={{ fontSize: '1.3rem', lineHeight: 1 }}>{item.icon}</span>
+                <span style={{ lineHeight: 1 }}>{item.icon}</span>
                 <span>{item.label}</span>
               </NavLink>
             ))}
@@ -222,7 +222,7 @@ export const MainLayout: React.FC = () => {
               onClick={() => setShowAboutModal(true)}
               style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', padding: '0.4rem 0.75rem', borderRadius: '12px', border: 'none', background: 'transparent', color: '#94A3B8', fontSize: '0.7rem', cursor: 'pointer', minWidth: '56px' }}
             >
-              <span style={{ fontSize: '1.3rem', lineHeight: 1 }}>ℹ️</span>
+              <span style={{ lineHeight: 1 }}><Info size={22} /></span>
               <span>Tentang</span>
             </button>
           </nav>

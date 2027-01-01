@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { adminLogout } from '../api/client';
+import { LayoutDashboard, Tag, Settings, Brain, ClipboardList } from 'lucide-react';
 
 export const AdminLayout: React.FC = () => {
   const navigate = useNavigate();
@@ -23,11 +24,11 @@ export const AdminLayout: React.FC = () => {
   };
 
   const navItems = [
-    { to: '/admin/dashboard', label: '📊 Dashboard', id: 'nav-dashboard' },
-    { to: '/admin/master', label: '🏷️ Data Master', id: 'nav-master' },
-    { to: '/admin/data-teknis', label: '⚙️ Data Teknis', id: 'nav-teknis' },
-    { to: '/admin/basis-aturan', label: '🧠 Basis Aturan', id: 'nav-aturan' },
-    { to: '/admin/riwayat', label: '📋 Riwayat & Laporan', id: 'nav-riwayat' },
+    { to: '/admin/dashboard', label: 'Dashboard',        icon: <LayoutDashboard size={17} />, id: 'nav-dashboard' },
+    { to: '/admin/master',    label: 'Data Master',       icon: <Tag size={17} />,             id: 'nav-master' },
+    { to: '/admin/data-teknis', label: 'Data Teknis',    icon: <Settings size={17} />,        id: 'nav-teknis' },
+    { to: '/admin/basis-aturan', label: 'Basis Aturan',  icon: <Brain size={17} />,           id: 'nav-aturan' },
+    { to: '/admin/riwayat',   label: 'Riwayat & Laporan',icon: <ClipboardList size={17} />,   id: 'nav-riwayat' },
     { to: '/admin/pengguna', label: '👥 Kelola Admin', id: 'nav-pengguna' },
   ];
 
@@ -90,6 +91,7 @@ export const AdminLayout: React.FC = () => {
               style={({ isActive }) => ({
                 display: 'flex',
                 alignItems: 'center',
+                gap: '0.65rem',
                 padding: '0.75rem 1rem',
                 borderRadius: 'var(--radius-md)',
                 color: isActive ? '#fff' : 'var(--slate-400)',
@@ -100,6 +102,7 @@ export const AdminLayout: React.FC = () => {
                 transition: 'all 0.15s ease',
               })}
             >
+              {item.icon}
               {item.label}
             </NavLink>
           ))}
