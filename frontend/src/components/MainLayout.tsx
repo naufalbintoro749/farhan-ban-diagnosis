@@ -156,10 +156,7 @@ export const MainLayout: React.FC = () => {
             )}
 
             {isHome ? (
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#EBF3FE', border: '1px solid #D6E4FA', padding: '0.35rem 0.9rem', borderRadius: '9999px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#1E6DE8', display: 'inline-block' }} />
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1557BF', letterSpacing: '0.02em' }}>Sistem Pakar</span>
-              </div>
+              <div />
             ) : (
               <button
                 type="button"

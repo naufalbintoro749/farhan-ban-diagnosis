@@ -26,10 +26,6 @@ export default function HomePage() {
         <div className="rsp-hero-grid" style={s.heroGrid}>
           {/* LEFT */}
           <div style={s.leftCol}>
-            <div style={s.pill}>
-              <span style={s.pillDot} />
-              <span style={s.pillText}>Sistem Pakar Forward Chaining · Farhan Motor</span>
-            </div>
 
             <h1 className="rsp-title" style={s.title}>
               Diagnosis Motor<br />
